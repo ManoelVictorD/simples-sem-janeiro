@@ -22,6 +22,7 @@
   --fonte-titulo: 'Palatino Linotype', Palatino, Georgia, serif;
   --fonte-corpo: Verdana, Geneva, system-ui, sans-serif;
   --fonte-numero: ui-monospace, Consolas, monospace;
+  --titulo-mobile: 1.7rem;
 }
 * { box-sizing: border-box; }
 html, body { margin: 0; padding: 0; }
@@ -193,7 +194,7 @@ label { display: block; font-weight: 700; margin-bottom: var(--esp-1); }
 @media (max-width: 480px) {
   .pagina { padding: var(--esp-2); }
   .topo { padding: var(--esp-3); }
-  .topo h1 { font-size: 1.7rem; overflow-wrap: anywhere; }
+  .topo h1 { font-size: var(--titulo-mobile); overflow-wrap: anywhere; }
   .resumo { grid-template-columns: repeat(2, 1fr); }
   .marcos { grid-template-columns: 1fr; }
   .carimbo-janela { transform: none; max-width: 100%; min-width: 0; }
