@@ -1,0 +1,205 @@
+@layer app;
+@layer app {
+/* Simples Sem Janeiro: quadro de prazos do escritório contábil.
+   Papel kraft, verde-garrafa de arquivo, vermelho de carimbo e azul
+   de caneta. A faixa de marcos do calendário e as fichas da carteira
+   são a peça central. Nunca paleta Armadaine, nunca o modelo. */
+:root {
+  --papel: #f7f0dd;
+  --papel-2: #efe3c8;
+  --ficha: #fffaf0;
+  --tinta: #22301f;
+  --tinta-suave: #55604d;
+  --arquivo: #173f35;
+  --arquivo-claro: #256355;
+  --carimbo: #b3372c;
+  --caneta: #2456a6;
+  --ocre: #9a6a10;
+  --verde-ok: #1e6b3a;
+  --fio: #c9b98f;
+  --raio: 6px;
+  --esp-1: 6px; --esp-2: 10px; --esp-3: 16px; --esp-4: 24px; --esp-5: 36px;
+  --fonte-titulo: 'Palatino Linotype', Palatino, Georgia, serif;
+  --fonte-corpo: Verdana, Geneva, system-ui, sans-serif;
+  --fonte-numero: ui-monospace, Consolas, monospace;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: var(--fonte-corpo);
+  color: var(--tinta);
+  background:
+    repeating-linear-gradient(to right, transparent 0 31px, var(--papel-2) 31px 32px),
+    var(--papel);
+  font-size: 15px;
+  line-height: 1.5;
+}
+:focus-visible { outline: 3px solid var(--caneta); outline-offset: 2px; }
+button, input, select, textarea { font: inherit; }
+button {
+  background: var(--arquivo); color: var(--ficha); border: 0;
+  border-radius: var(--raio); padding: var(--esp-2) var(--esp-3);
+  min-height: 44px; cursor: pointer; font-weight: 700;
+}
+button:hover { background: var(--arquivo-claro); }
+button.secundario {
+  background: transparent; color: var(--arquivo);
+  border: 2px solid var(--arquivo);
+}
+button.secundario:hover { background: var(--papel-2); }
+button:disabled { opacity: 0.55; cursor: not-allowed; }
+input, select, textarea {
+  background: var(--ficha); border: 1.5px solid var(--fio);
+  border-radius: var(--raio); padding: var(--esp-2);
+  min-height: 44px; color: var(--tinta); width: 100%;
+}
+input[type='checkbox'] {
+  width: 22px; height: 22px; min-height: 22px;
+  accent-color: var(--carimbo); vertical-align: middle;
+}
+label { display: block; font-weight: 700; margin-bottom: var(--esp-1); }
+.pagina { max-width: 1440px; margin: 0 auto; padding: var(--esp-4); }
+.topo {
+  background: var(--arquivo); color: var(--papel);
+  border-radius: var(--raio); padding: var(--esp-4) var(--esp-5);
+  display: flex; flex-wrap: wrap; gap: var(--esp-4);
+  align-items: center; justify-content: space-between;
+  border-bottom: 8px solid var(--carimbo);
+}
+.kicker {
+  text-transform: uppercase; letter-spacing: 0.12em;
+  font-size: 0.78rem; font-weight: 700; margin: 0 0 var(--esp-1);
+}
+.topo h1 {
+  font-family: var(--fonte-titulo); font-size: 2.7rem;
+  margin: 0 0 var(--esp-1); line-height: 1.05;
+}
+.topo h1 span { color: var(--papel-2); font-style: italic; }
+.subtitulo { max-width: 62ch; margin: 0; }
+.carimbo-janela {
+  border: 3px double var(--papel); border-radius: var(--raio);
+  padding: var(--esp-3); transform: rotate(-2deg);
+  display: grid; gap: var(--esp-1); max-width: 320px;
+  text-align: center;
+}
+.carimbo-janela strong { font-family: var(--fonte-numero); font-size: 1.15rem; }
+.rotulo {
+  text-transform: uppercase; letter-spacing: 0.08em;
+  font-size: 0.75rem; font-weight: 700;
+}
+.aviso {
+  background: var(--ficha); border-left: 6px solid var(--caneta);
+  padding: var(--esp-3); margin: var(--esp-3) 0; border-radius: var(--raio);
+}
+.aviso.vencido { border-left-color: var(--carimbo); font-weight: 700; }
+.sucesso {
+  background: var(--ficha); border-left: 6px solid var(--verde-ok);
+  padding: var(--esp-2) var(--esp-3); border-radius: var(--raio);
+}
+.erro {
+  background: var(--ficha); border-left: 6px solid var(--carimbo);
+  padding: var(--esp-2) var(--esp-3); border-radius: var(--raio); font-weight: 700;
+}
+.calendario {
+  background: var(--ficha); border: 1.5px solid var(--fio);
+  border-radius: var(--raio); padding: var(--esp-3) var(--esp-4);
+  margin-bottom: var(--esp-3);
+}
+.calendario h2, .cartao h2 { font-family: var(--fonte-titulo); margin-top: 0; }
+.marcos {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--esp-2);
+}
+.marcos li {
+  border-top: 6px solid var(--fio); padding-top: var(--esp-2);
+  display: grid; gap: var(--esp-1);
+}
+.marcos li.passou { border-top-color: var(--carimbo); }
+.marcos li.agora { border-top-color: var(--verde-ok); }
+.marcos strong { font-family: var(--fonte-numero); }
+.resumo {
+  display: grid; grid-template-columns: repeat(6, 1fr);
+  gap: var(--esp-2); margin-bottom: var(--esp-3);
+}
+.numero {
+  background: var(--ficha); border: 1.5px solid var(--fio);
+  border-top: 6px solid var(--arquivo); border-radius: var(--raio);
+  padding: var(--esp-2) var(--esp-3); display: grid;
+}
+.numero strong { font-family: var(--fonte-numero); font-size: 1.8rem; }
+.numero.dentro { border-top-color: var(--verde-ok); }
+.numero.ainda { border-top-color: var(--caneta); }
+.numero.fora { border-top-color: var(--carimbo); }
+.numero.conferir { border-top-color: var(--ocre); }
+.grade {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: var(--esp-3); align-items: start;
+}
+.cartao {
+  background: var(--ficha); border: 1.5px solid var(--fio);
+  border-radius: var(--raio); padding: var(--esp-4);
+}
+.campo { margin-bottom: var(--esp-3); }
+.ficha {
+  border: 1.5px solid var(--fio); border-left: 8px solid var(--arquivo);
+  border-radius: var(--raio); padding: var(--esp-3);
+  margin-bottom: var(--esp-2); background: var(--papel);
+}
+.ficha.dentro { border-left-color: var(--verde-ok); }
+.ficha.ainda-da { border-left-color: var(--caneta); }
+.ficha.fora-2027 { border-left-color: var(--carimbo); }
+.ficha.conferir { border-left-color: var(--ocre); }
+.ficha h3 { margin: 0 0 var(--esp-1); font-family: var(--fonte-titulo); }
+.situacao { color: var(--tinta-suave); margin: 0 0 var(--esp-1); }
+.prazo { font-family: var(--fonte-numero); }
+.selo {
+  display: inline-block; padding: 2px var(--esp-2);
+  border: 2px solid var(--arquivo); border-radius: var(--raio);
+  font-weight: 700; text-transform: uppercase; font-size: 0.75rem;
+  transform: rotate(-1deg);
+}
+.selo.dentro { border-color: var(--verde-ok); color: var(--verde-ok); }
+.selo.ainda-da { border-color: var(--caneta); color: var(--caneta); }
+.selo.fora-2027 { border-color: var(--carimbo); color: var(--carimbo); }
+.selo.conferir { border-color: var(--ocre); color: var(--ocre); }
+.acoes { display: flex; flex-wrap: wrap; gap: var(--esp-2); margin: var(--esp-2) 0; }
+.ajuda { color: var(--tinta-suave); }
+.vazio {
+  border: 2px dashed var(--fio); border-radius: var(--raio);
+  padding: var(--esp-3);
+}
+.relatorio {
+  white-space: pre-wrap; overflow-wrap: anywhere;
+  background: var(--papel); border: 1.5px solid var(--fio);
+  border-radius: var(--raio); padding: var(--esp-3);
+  font-family: var(--fonte-numero); font-size: 0.85rem;
+}
+.checklist { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--esp-2); }
+.checklist label { display: flex; gap: var(--esp-2); align-items: flex-start; font-weight: 400; }
+.rodape { color: var(--tinta-suave); margin-top: var(--esp-4); }
+.carregando { font-weight: 700; }
+.esqueleto {
+  height: 220px; border-radius: var(--raio);
+  background: linear-gradient(100deg, var(--papel-2), var(--ficha), var(--papel-2));
+}
+@media (max-width: 900px) {
+  .grade { grid-template-columns: 1fr; }
+  .resumo { grid-template-columns: repeat(3, 1fr); }
+  .marcos { grid-template-columns: repeat(2, 1fr); }
+  .pagina { padding: var(--esp-3); }
+  .topo { padding: var(--esp-4); }
+  .topo h1 { font-size: 2rem; }
+}
+@media (max-width: 480px) {
+  .resumo { grid-template-columns: repeat(2, 1fr); }
+  .marcos { grid-template-columns: 1fr; }
+  .carimbo-janela { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .carimbo-janela, .selo { transform: none; }
+}
+@media print {
+  .nao-imprimir { display: none; }
+  body { background: var(--ficha); }
+}
+}
