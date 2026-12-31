@@ -4,8 +4,7 @@
  * Abre a demo construída no Chromium headless (playwright-core, sem
  * baixar navegador) e captura TODAS as mensagens do console, exceções,
  * requisições falhadas e qualquer requisição para fora de localhost
- * durante o carregamento + o fluxo completo: exemplo fictício com
- * auditoria, importar CSV do log e checklist de resposta.
+ * durante o carregamento + o fluxo completo: exemplo ficticio da carteira, importar CSV e relatorio.
  * Sai com código diferente de zero se houver qualquer achado.
  *
  * Uso: node scripts/console-check.mjs <url> [timeoutMs]
@@ -88,19 +87,19 @@ try {
   await page.goto(url, { waitUntil: 'load', timeout: timeoutMs });
   await page.waitForTimeout(1200);
 
-  // 1. Exemplo sintético abre com a cliente em estado fora do caminho grave.
-  await page.getByRole('heading', { name: /Simples Sem Janeiro/ }).waitFor({ timeout: 20000 });
-  await page.getByText(/cliente\(is\) com estado fora do caminho/).first().waitFor({ timeout: 20000 });
-  await page.getByText(/estado fora do caminho grave, apurar já/).first().waitFor({ timeout: 20000 });
+  // 1. Exemplo ficticio abre com a carteira e o calendario de 2027.
+  await page.getByRole('heading', { name: /Simples/ }).first().waitFor({ timeout: 20000 });
+  await page.getByText(/O calendário que decide 2027/).first().waitFor({ timeout: 20000 });
+  await page.getByText(/Carteira do escritório/).first().waitFor({ timeout: 20000 });
 
-  // 2. Importa CSV do log.
+  // 2. Importa CSV da carteira.
   await page.getByRole('button', { name: 'Importar CSV' }).click();
-  await page.getByText(/Log importado: 1 clientes/).waitFor({ timeout: 20000 });
+  await page.getByText(/cliente\(s\) importado\(s\)/).first().waitFor({ timeout: 20000 });
 
-  // 3. Checklist de resposta e relatório da conferência.
-  await page.getByText(/Checklist de resposta/).first().waitFor({ timeout: 20000 });
-  await page.getByRole('button', { name: 'Relatório de prova' }).click();
-  await page.getByText(/relatório da conferência de auditoria/).first().waitFor({ timeout: 20000 });
+  // 3. Lista de conferencia e relatorio.
+  await page.getByText(/Lista de conferência no Portal do Simples/).first().waitFor({ timeout: 20000 });
+  await page.getByRole('button', { name: 'Ver relatório' }).click();
+  await page.getByText(/conferência da carteira para 2027/).first().waitFor({ timeout: 20000 });
   await page.waitForTimeout(500);
 } catch (error) {
   addFinding('console-check', 'error', `Falha na interação: ${error}`);
