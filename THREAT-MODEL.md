@@ -22,4 +22,4 @@ Superfície: aplicativo desktop local e demonstração web estática, sem servid
 - Assinatura paga de instalador, nomeada em `docs/DESKTOP.md` como limite do gratuito.
 - Aparelho já comprometido por malware com acesso ao arquivo do usuário.
 
-Canário de detecção (A49, acesso dispara alerta ao mantenedor): http://canarytokens.com/tags/articles/about/dz727zi8ug28xalane1scg5yg/submit.aspx
+Canário de detecção (A49, acesso dispara alerta ao mantenedor): https://dz727zi8ug28xalane1scg5yg.canarytokens.com/

@@ -38,6 +38,6 @@ Node 24. `npm ci --ignore-scripts`, `npm run lint`, `npm run typecheck`, `npm ru
 
 CSP sem rede na demonstração, Electron com isolamento de contexto, sandbox, IPC por remetente e esquema, estado local validado com Zod e arquivo 0600 com quarentena do ilegível, cofre local na web, CSV com tetos e neutralização de fórmula, scanners e gates no CI. Detalhe em `THREAT-MODEL.md` e `SECURITY.md`.
 
-Canário de detecção (A49): http://canarytokens.com/tags/articles/about/dz727zi8ug28xalane1scg5yg/submit.aspx
+Canário de detecção (A49): https://dz727zi8ug28xalane1scg5yg.canarytokens.com/
 
 Licença MIT. Feito por Manoel Victor Duarte.
