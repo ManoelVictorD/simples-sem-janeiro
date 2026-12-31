@@ -191,9 +191,13 @@ label { display: block; font-weight: 700; margin-bottom: var(--esp-1); }
   .topo h1 { font-size: 2rem; }
 }
 @media (max-width: 480px) {
+  .pagina { padding: var(--esp-2); }
+  .topo { padding: var(--esp-3); }
+  .topo h1 { font-size: 1.7rem; overflow-wrap: anywhere; }
   .resumo { grid-template-columns: repeat(2, 1fr); }
   .marcos { grid-template-columns: 1fr; }
-  .carimbo-janela { transform: none; }
+  .carimbo-janela { transform: none; max-width: 100%; min-width: 0; }
+  .cartao, .calendario { padding: var(--esp-3); }
 }
 @media (prefers-reduced-motion: reduce) {
   .carimbo-janela, .selo { transform: none; }
