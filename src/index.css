@@ -243,8 +243,8 @@ label { display: block; font-weight: 700; margin-bottom: var(--esp-1); }
   button:disabled { color: GrayText; border-color: GrayText; }
   a { color: LinkText; }
   :focus-visible { outline: 3px solid Highlight; outline-offset: 2px; }
-  .erro { color: CanvasText; border-left: .35rem solid Highlight; }
-  .sucesso { color: CanvasText; border-left: .35rem solid CanvasText; }
+  .erro { color: CanvasText; border-left: medium solid Highlight; }
+  .sucesso { color: CanvasText; border-left: medium solid CanvasText; }
   .aviso.vencido { outline: 2px dashed Highlight; outline-offset: 1px; }
   .esqueleto {
     background: Canvas; border: 2px dashed GrayText;
