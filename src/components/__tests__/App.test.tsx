@@ -147,4 +147,35 @@ describe('App Simples Sem Janeiro', () => {
       delete window.simplesSemJaneiro;
     }
   });
+
+  it('estado carregando com IPC pendente: skeleton, status e aria-busy até a carteira chegar', async () => {
+    const estado = {
+      versao: 1, escritorio: 'Escritório Carregado',
+      clientes: [{ id: 'c1', nome: 'Carregada LTDA', situacao: 'mei', pedidoNaJanela: false, pendencia: false }],
+      parametros: { fonte: 'fonte', atualizadoEm: '2026-12-31', validade: '2027-01-30' },
+      checklist: [],
+    };
+    let liberar: (valor: unknown) => void = () => undefined;
+    const pendente = new Promise<unknown>((resolve) => { liberar = resolve; });
+    window.simplesSemJaneiro = {
+      carregarEstado: () => pendente,
+      salvarEstado: async () => true,
+      infoApp: async () => ({ version: '1.0.0', platform: 'linux' }),
+    };
+    try {
+      const { container } = render(<App />);
+      // Enquanto o IPC não responde, só o estado carregando aparece:
+      // aviso com role=status, main aria-busy e skeleton sem salto.
+      expect(screen.getByRole('status')).toHaveTextContent('Carregando a carteira salva');
+      expect(container.querySelector('main')).toHaveAttribute('aria-busy', 'true');
+      expect(container.querySelector('.esqueleto')).not.toBeNull();
+      expect(screen.queryByLabelText('Escritório')).not.toBeInTheDocument();
+      liberar(estado);
+      await waitFor(() => expect(screen.getByLabelText('Escritório')).toHaveValue('Escritório Carregado'));
+      expect(screen.queryByText(/Carregando a carteira salva/)).not.toBeInTheDocument();
+      expect(container.querySelector('.esqueleto')).toBeNull();
+    } finally {
+      delete window.simplesSemJaneiro;
+    }
+  });
 });

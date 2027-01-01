@@ -208,3 +208,47 @@ label { display: block; font-weight: 700; margin-bottom: var(--esp-1); }
   body { background: var(--ficha); }
 }
 }
+
+/* Cores forçadas (ESP-16): a conferência da carteira não pode depender
+   do verde de arquivo, do vermelho de carimbo ou da cor de cada selo
+   para dizer dentro, ainda dá, fora ou conferir. Em modo de cores
+   forçadas tudo volta para cores do sistema, e estado, foco e prazo
+   continuam legíveis por borda, contorno e texto. */
+@media (forced-colors: active) {
+  .pagina, .topo, .cartao, .calendario, .numero, .ficha, .relatorio {
+    background: Canvas; color: CanvasText;
+  }
+  .cartao, .calendario, .numero, .ficha, .relatorio, .aviso {
+    border: 1px solid CanvasText;
+  }
+  .kicker, .rotulo, .subtitulo, .ajuda, .rodape { color: CanvasText; }
+  .carimbo-janela {
+    background: Canvas; color: CanvasText;
+    border: 3px double CanvasText; box-shadow: none;
+  }
+  .selo, .situacao, .prazo {
+    background: Canvas; color: CanvasText;
+    border: 1px solid CanvasText; box-shadow: none;
+  }
+  .marcos li { border: 1px solid CanvasText; background: Canvas; color: CanvasText; }
+  .marcos li.agora { outline: 3px solid Highlight; outline-offset: 1px; }
+  .marcos li.passou { color: GrayText; border-color: GrayText; }
+  input, select, textarea {
+    background: Field; color: FieldText; border: 1px solid CanvasText;
+  }
+  button {
+    background: ButtonFace; color: ButtonText;
+    border: 1px solid ButtonText; box-shadow: none;
+  }
+  button:disabled { color: GrayText; border-color: GrayText; }
+  a { color: LinkText; }
+  :focus-visible { outline: 3px solid Highlight; outline-offset: 2px; }
+  .erro { color: CanvasText; border-left: .35rem solid Highlight; }
+  .sucesso { color: CanvasText; border-left: .35rem solid CanvasText; }
+  .aviso.vencido { outline: 2px dashed Highlight; outline-offset: 1px; }
+  .esqueleto {
+    background: Canvas; border: 2px dashed GrayText;
+  }
+  .carregando { color: CanvasText; }
+  .checklist input[type="checkbox"] { accent-color: Highlight; }
+}
