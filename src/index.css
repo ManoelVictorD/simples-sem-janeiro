@@ -67,6 +67,12 @@ label { display: block; font-weight: 700; margin-bottom: var(--esp-1); }
   align-items: center; justify-content: space-between;
   border-bottom: 8px solid var(--carimbo);
 }
+/* Base flex nomeada: titulo e carimbo lado a lado nao dependem da
+   metrica da fonte instalada. Sem isto, fonte de reserva mais larga
+   empilha o cabecalho na largura media e quebra a baseline visual
+   (visto em 01/01/2027, captura identica em duas rodadas). */
+.topo > div { flex: 1 1 30rem; min-width: 0; }
+.topo .carimbo-janela { flex: 0 1 20rem; }
 .kicker {
   text-transform: uppercase; letter-spacing: 0.12em;
   font-size: 0.78rem; font-weight: 700; margin: 0 0 var(--esp-1);
