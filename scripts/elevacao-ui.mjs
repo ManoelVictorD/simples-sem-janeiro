@@ -154,7 +154,18 @@ try {
     if (loadMs > BUDGET_MS) throw new Error(`budget de load estourado: ${loadMs}ms > ${BUDGET_MS}ms`);
 
     await page.addStyleTag({ content: estiloFonte });
-    await page.evaluate(async () => { await document.fonts.ready; });
+    // Espera explicita da fonte deterministica: fonts.ready sozinho pode
+    // resolver antes de a carga comecar em runner carregado, e a captura
+    // sai com fonte de reserva mais larga, quebrando o layout da baseline
+    // (falha vista em 01/01/2027 no viewport media, com o cabecalho
+    // empilhado). Carregar os dois pesos nomeados fecha a corrida.
+    await page.evaluate(async () => {
+      await Promise.all([
+        document.fonts.load("400 16px FonteElevacao"),
+        document.fonts.load("700 16px FonteElevacao"),
+      ]);
+      await document.fonts.ready;
+    });
     await page.waitForTimeout(300);
     const shot = await page.screenshot({ animations: "disabled" });
     if (process.argv.includes("--update-baseline")) {
