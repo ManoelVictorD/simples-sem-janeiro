@@ -8,7 +8,7 @@ const css = readFileSync('src/index.css', 'utf8');
 describe('marcos do calendário sem rolagem interna escondida', () => {
   it('em telas estreitas os marcos quebram em linhas', () => {
     const bloco = css.slice(css.indexOf('@media (max-width: 900px)'));
-    expect(bloco).toContain('.marcos { grid-template-columns: repeat(2, 1fr); }');
+    expect(bloco).toContain('.marcos { grid-template-columns: repeat(2, minmax(0, 1fr)); }');
     expect(css).not.toContain('overflow-x: auto');
   });
   it('botões mantêm o alvo de 44px', () => {

@@ -115,7 +115,7 @@ label { display: block; font-weight: 700; margin-bottom: var(--esp-1); }
 .calendario h2, .cartao h2 { font-family: var(--fonte-titulo); margin-top: 0; }
 .marcos {
   list-style: none; margin: 0; padding: 0;
-  display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--esp-2);
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--esp-2);
 }
 .marcos li {
   border-top: 6px solid var(--fio); padding-top: var(--esp-2);
@@ -125,7 +125,7 @@ label { display: block; font-weight: 700; margin-bottom: var(--esp-1); }
 .marcos li.agora { border-top-color: var(--verde-ok); }
 .marcos strong { font-family: var(--fonte-numero); }
 .resumo {
-  display: grid; grid-template-columns: repeat(6, 1fr);
+  display: grid; grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: var(--esp-2); margin-bottom: var(--esp-3);
 }
 .numero {
@@ -139,9 +139,14 @@ label { display: block; font-weight: 700; margin-bottom: var(--esp-1); }
 .numero.fora { border-top-color: var(--carimbo); }
 .numero.conferir { border-top-color: var(--ocre); }
 .grade {
-  display: grid; grid-template-columns: 1fr 1fr;
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: var(--esp-3); align-items: start;
 }
+/* Item de grade/flex pode encolher abaixo do conteudo: sem isto o
+   cartao forcava 346px numa tela de 320px (rolagem horizontal). */
+.grade > *, .resumo > *, .marcos > *, .topo > * { min-width: 0; }
+.cartao, .calendario, .ficha, .numero { min-width: 0; overflow-wrap: anywhere; }
+input, select, textarea { min-width: 0; }
 .cartao {
   background: var(--ficha); border: 1.5px solid var(--fio);
   border-radius: var(--raio); padding: var(--esp-4);
@@ -190,9 +195,9 @@ label { display: block; font-weight: 700; margin-bottom: var(--esp-1); }
   background: linear-gradient(100deg, var(--papel-2), var(--ficha), var(--papel-2));
 }
 @media (max-width: 900px) {
-  .grade { grid-template-columns: 1fr; }
-  .resumo { grid-template-columns: repeat(3, 1fr); }
-  .marcos { grid-template-columns: repeat(2, 1fr); }
+  .grade { grid-template-columns: minmax(0, 1fr); }
+  .resumo { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .marcos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .pagina { padding: var(--esp-3); }
   .topo { padding: var(--esp-4); }
   .topo h1 { font-size: 2rem; }
@@ -201,8 +206,8 @@ label { display: block; font-weight: 700; margin-bottom: var(--esp-1); }
   .pagina { padding: var(--esp-2); }
   .topo { padding: var(--esp-3); }
   .topo h1 { font-size: var(--titulo-mobile); overflow-wrap: anywhere; }
-  .resumo { grid-template-columns: repeat(2, 1fr); }
-  .marcos { grid-template-columns: 1fr; }
+  .resumo { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .marcos { grid-template-columns: minmax(0, 1fr); }
   .carimbo-janela { transform: none; max-width: 100%; min-width: 0; }
   .cartao, .calendario { padding: var(--esp-3); }
 }

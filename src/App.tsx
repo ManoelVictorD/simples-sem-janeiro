@@ -39,7 +39,12 @@ export default function App() {
   );
   const [jsonTexto, setJsonTexto] = useState('');
   const [mostrarRelatorio, setMostrarRelatorio] = useState(false);
-  const [carregado, setCarregado] = useState(false);
+  // Na web o conteudo real (exemplo rotulado) pinta de imediato e o
+  // estado salvo entra por cima sem trocar a pagina inteira: trocar
+  // esqueleto por conteudo deslocava tudo (CLS 0,346 em 320px).
+  // O esqueleto fica so no desktop (IPC), onde a espera e real.
+  const [carregado, setCarregado] = useState(() => !window.simplesSemJaneiro);
+  const [estadoLido, setEstadoLido] = useState(false);
   const [selecionado, setSelecionado] = useState('');
   const [filtro, setFiltro] = useState('todos');
   const hoje = hojeIso();
@@ -62,13 +67,15 @@ export default function App() {
           }
         }
       } catch { /* estado ilegível: mantém o exemplo rotulado */ }
-      if (vivo) setCarregado(true);
+      if (vivo) { setCarregado(true); setEstadoLido(true); }
     })();
     return () => { vivo = false; };
   }, []);
 
   useEffect(() => {
-    if (!carregado) return;
+    // So salva depois de ler o estado salvo: na web a tela ja pinta
+    // antes da leitura terminar e salvar o exemplo apagaria a carteira.
+    if (!estadoLido) return;
     const t = setTimeout(() => {
       if (window.simplesSemJaneiro) void window.simplesSemJaneiro.salvarEstado(estado);
       else {
@@ -78,7 +85,7 @@ export default function App() {
       }
     }, 300);
     return () => clearTimeout(t);
-  }, [estado, carregado]);
+  }, [estado, estadoLido]);
 
   const resultado = useMemo(() => analisar(estado, hoje), [estado, hoje]);
   const vencido = parametrosVencidos(estado.parametros, hoje);
